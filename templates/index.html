@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>CivicSignal</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            margin: 40px;
+            background-color: #f5f5f5;
+        }
+
+        input{
+            width: 300px;
+            padding: 10px;
+        }
+
+        button{
+            padding: 10px 20px;
+            background-color: black;
+            color: white;
+            border: none;
+        }
+
+        table{
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            margin-top: 30px;
+        }
+
+        th, td{
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+
+        th{
+            background-color: black;
+            color: white;
+        }
+
+        img{
+            width: 100%;
+            max-width: 900px;
+            margin-top: 30px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>CivicSignal</h1>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="keyword"
+            placeholder="Search topic like jobs"
+            required
+        >
+
+        <button type="submit">
+            Analyze
+        </button>
+
+    </form>
+
+    {% if tweets %}
+
+    <h2>
+        Results for "{{ keyword }}"
+    </h2>
+
+    <table>
+
+        <tr>
+            <th>Username</th>
+            <th>Tweet</th>
+            <th>Followers</th>
+            <th>Sentiment</th>
+            <th>Bot Score</th>
+        </tr>
+
+        {% for tweet in tweets %}
+
+        <tr>
+
+            <td>{{ tweet.username }}</td>
+
+            <td>{{ tweet.tweet }}</td>
+
+            <td>{{ tweet.followers }}</td>
+
+            <td>{{ tweet.sentiment }}</td>
+
+            <td>{{ tweet.bot_score }}%</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <h2>Network Analysis</h2>
+
+    <img src="/static/network.png">
+
+    {% endif %}
+
+</body>
+
+</html>

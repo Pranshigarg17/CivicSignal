@@ -1,0 +1,6 @@
+flask
+snscrape
+pandas
+textblob
+networkx
+matplotlib
